@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "tables": [
     {
       "name": "departments",
@@ -119,18 +119,6 @@
       "desc": [
         false
       ],
-      "method": "btree"
-    },
-    {
-      "name": "idx_employees_email",
-      "table": "employees",
-      "columns": [
-        "email"
-      ],
-      "desc": [
-        false
-      ],
-      "unique": true,
       "method": "btree"
     }
   ]
