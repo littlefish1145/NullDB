@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "tables": [
     {
       "name": "departments",
@@ -95,23 +95,6 @@
         [
           "email"
         ]
-      ]
-    },
-    {
-      "name": "scratch",
-      "columns": [
-        {
-          "name": "id",
-          "type": {
-            "name": "integer"
-          }
-        },
-        {
-          "name": "body",
-          "type": {
-            "name": "text"
-          }
-        }
       ]
     }
   ],
