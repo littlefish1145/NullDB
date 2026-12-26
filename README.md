@@ -234,6 +234,31 @@ containing two independent nested Git repositories:
 - **Outer repo**: `.gitignore` excludes `state/` and `audit/`; the outer repo
   tracks only that policy file and stays clean.
 
+### Nested repositories in this checkout
+
+This checkout demonstrates the nesting in practice. Every level is a separate,
+clean Git repository and every outer level ignores the next one, so the full
+history is a chain of independent repositories rather than one repository
+pretending to contain another:
+
+```text
+M:\NullDB/                         source repository (ignores runtime/)
+└── runtime/                       nested repository (ignores demo-home/)
+    └── demo-home/                 DENA outer repository (ignores state/ and audit/)
+        ├── state/                 State repository: catalog.json only
+        └── audit/                 Audit repository: ledger.jsonl only
+```
+
+`runtime/demo-home` was produced by running `examples/demo.sql` against it, so
+its State and Audit histories contain the full 24-commit demo trail ending in
+the refused `INSERT`. Each repository's `git status --porcelain` is empty. To
+rebuild an equivalent runtime chain from a fresh clone, create `runtime/` as a
+Git repository with `demo-home/` in its `.gitignore`, then run:
+
+```sh
+go run ./cmd/nulldb --home ./runtime/demo-home -f examples/demo.sql
+```
+
 ### Events and commits
 
 | Event | State commit | Catalog metadata |

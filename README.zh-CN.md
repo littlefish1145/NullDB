@@ -158,6 +158,24 @@ NullDB 的持久化层叫 **DENA**。它的存在是为了让“没有存储任�
 - **Audit**（`audit/`）：每个提交的树中只有 `ledger.jsonl`，每个 State 提交对应一条记录：序号、State 提交哈希、State 树哈希、父哈希、事件类型、命令、对象、目录版本。提交消息见证它所记录的 State HEAD 和树。
 - **外部仓库**：`.gitignore` 排除 `state/` 与 `audit/`；外部仓库只跟踪这个策略文件，并保持工作区干净。
 
+### 当前工作区中的层层嵌套仓库
+
+本仓库实际演示了这种嵌套。每一层都是一个独立且干净的 Git 仓库，每一层外部仓库都在 `.gitignore` 中忽略下一层，因此历史是一条由相互独立的仓库组成的链，而不是一个假装包含另一个仓库的单一仓库：
+
+```text
+M:\NullDB/                         源码仓库（忽略 runtime/）
+└── runtime/                       嵌套仓库（忽略 demo-home/）
+    └── demo-home/                 DENA 外部仓库（忽略 state/ 与 audit/）
+        ├── state/                 State 仓库：只有 catalog.json
+        └── audit/                 Audit 仓库：只有 ledger.jsonl
+```
+
+`runtime/demo-home` 是通过对它运行 `examples/demo.sql` 生成的，因此它的 State 与 Audit 历史包含完整的 24 次演示提交，并以那次被拒绝的 `INSERT` 结尾。每个仓库的 `git status --porcelain` 都为空。如果要从全新克隆重建等价的运行时仓库链，请先把 `runtime/` 初始化为一个 Git 仓库并在其 `.gitignore` 中写入 `demo-home/`，然后运行：
+
+```sh
+go run ./cmd/nulldb --home ./runtime/demo-home -f examples/demo.sql
+```
+
 ### 事件与提交
 
 | 事件 | State 提交 | 目录元数据 |
