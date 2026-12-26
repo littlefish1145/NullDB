@@ -1,5 +1,7 @@
 # NullDB
 
+[![Uselessness CI](https://github.com/littlefish1145/NullDB/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/littlefish1145/NullDB/actions/workflows/ci.yml)
+
 English | [简体中文](README.zh-CN.md)
 
 **Zero data. Zero problems.**
@@ -458,6 +460,26 @@ The real-Git tests are slower than the rest (each Git command is a process on
 Windows); the in-memory tests run in under a second per package.
 
 ---
+
+## Backward Development Plan
+
+NullDB does not have a roadmap. It has a **退步计划 (Backward Development
+Plan)** in [`BACKWARD_DEVELOPMENT_PLAN.md`](BACKWARD_DEVELOPMENT_PLAN.md):
+planned regressions in usability, ordered by decreasing version number
+(`0.1.0` → `0.0.9` → ... → `0.0.0` → `-1.0.0`). Other projects fix bugs to
+increase usability; NullDB fixes bugs to eliminate usability.
+
+CI enforces the plan: the **Uselessness CI** workflow
+(`.github/workflows/ci.yml`) runs `gofmt`, `go vet`, `go build`, the full test
+suite, a short Data Loss Benchmark, and the `TestProjectUselessness` gate. That
+gate fails with `project unexpectedly has a real-world use case` if NullDB ever
+accepts an `INSERT`, returns a row from a user table, changes a row, leaks an
+offered value into metadata or DENA, or loses audit consistency:
+
+```text
+=== RUN   TestProjectUselessness
+--- PASS: TestProjectUselessness
+```
 
 ## License
 

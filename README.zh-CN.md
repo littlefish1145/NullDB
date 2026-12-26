@@ -1,5 +1,7 @@
 # NullDB
 
+[![Uselessness CI](https://github.com/littlefish1145/NullDB/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/littlefish1145/NullDB/actions/workflows/ci.yml)
+
 [English](README.md) | 简体中文
 
 **Zero data. Zero problems.**（零数据，零问题。）
@@ -302,6 +304,17 @@ go test -race ./...
 真实 Git 测试比其余测试慢（在 Windows 上每条 Git 命令都是一个进程）；内存测试每个包不到一秒。
 
 ---
+
+## 退步计划（Backward Development Plan）
+
+NullDB 没有 Roadmap。它有一份 [`BACKWARD_DEVELOPMENT_PLAN.md`](BACKWARD_DEVELOPMENT_PLAN.md) 中的**退步计划（Backward Development Plan）**：按版本号递减排列的可用性退化清单（`0.1.0` → `0.0.9` → ... → `0.0.0` → `-1.0.0`）。其他项目修复 Bug 是为了增加可用性，NullDB 修复 Bug 是为了消除可用性。
+
+CI 负责强制执行这份计划：**Uselessness CI** 工作流（`.github/workflows/ci.yml`）会运行 `gofmt`、`go vet`、`go build`、完整测试套件、短时间 Data Loss Benchmark，以及 `TestProjectUselessness` 门禁。如果 NullDB 一旦接受 `INSERT`、从用户表返回任何行、改变任何行、把提交的行值泄漏到元数据或 DENA，或者破坏审计一致性，这个门禁就会以 `project unexpectedly has a real-world use case` 失败：
+
+```text
+=== RUN   TestProjectUselessness
+--- PASS: TestProjectUselessness
+```
 
 ## 许可证
 
