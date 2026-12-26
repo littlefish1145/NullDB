@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "tables": [
     {
       "name": "departments",
@@ -77,7 +77,7 @@
         {
           "name": "salary",
           "type": {
-            "name": "numeric"
+            "name": "double precision"
           }
         },
         {
