@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "tables": [
     {
       "name": "departments",
@@ -86,6 +86,12 @@
             "name": "boolean"
           },
           "default": "true"
+        },
+        {
+          "name": "note",
+          "type": {
+            "name": "text"
+          }
         }
       ],
       "primary_key": [
