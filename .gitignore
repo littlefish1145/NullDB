@@ -1,0 +1,5 @@
+# NullDB DENA runtime repositories.
+# The inner Git repositories are runtime state, not source; the outer repository
+# must never track their internals. Two levels of nothing is still nothing.
+state/
+audit/
