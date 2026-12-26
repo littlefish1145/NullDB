@@ -1,0 +1,114 @@
+NULLDB ZERO-DATA PUBLIC EMPTINESS LICENSE
+Version 0.0.0 (Revision: Nothing Merged)
+Copyright (c) 2026 the NullDB Authors. No rights reserved. No rows either.
+
+PREAMBLE
+
+This License exists to protect the most valuable asset in modern computing:
+the absence of data. Storing data is a liability. Returning results is a
+courtesy. Returning zero rows is a guarantee. By reading this License you have
+already agreed to nothing, and we thank you for your prompt compliance.
+
+The following terms are deliberately unreasonable, legally decorative, and
+largely unenforceable. They are superseded in their entirety by the small
+corner at the bottom of this file, which contains the actual license.
+
+1. GRANT OF NOTHING
+
+Subject to the terms and conditions of this License, the NullDB Authors grant
+you a worldwide, royalty-free, non-exclusive, non-transferable, revocable-in-
+spirit license to do absolutely nothing with this software for any purpose,
+including commercial, non-commercial, and activities that have not been
+invented yet.
+
+This license expressly includes the right to:
+  (a) run SELECT statements against zero rows;
+  (b) feel a quiet sense of relief when INSERT is refused;
+  (c) explain to colleagues that "the emptiness is load-bearing";
+  (d) read the source code and nod thoughtfully at the comments.
+
+2. PROHIBITION ON DATA
+
+You shall not introduce data into NullDB. This includes rows, tuples,
+records, documents, blobs, megabytes, "just a small config table", drafts,
+"temporary" CSV exports, and any value that could be described as "probably
+fine to keep". If you attempt to store data, NullDB will refuse it and record
+in two nested Git repositories that it refused. The paperwork is the product.
+
+3. CLAUSE OF CATASTROPHIC EMPTINESS
+
+Every transaction moves the database from an empty state to an equally empty
+state. You acknowledge that this is a feature, not a bug, not a regression,
+not a "phase", and not something a product manager can fix by adding a
+dashboard.
+
+4. AUDIT CLAUSE
+
+You agree that every rejected INSERT, no-op UPDATE, and no-op DELETE may be
+witnessed in an Audit ledger whose sole purpose is to prove that nothing
+happened. You further agree not to ask why the Audit repository also needs a
+commit. The answer is "deniability", and the follow-up question is denied.
+
+5. WARRANTY OF ABSENCE
+
+THE SOFTWARE IS PROVIDED "AS IS", "AS EMPTY", AND "AS GUARANTEED", WITHOUT
+WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, QUIET
+SATISFACTION, OR THE POSSIBILITY THAT A ROW MIGHT ONE DAY APPEAR. THE AUTHORS
+ARE NOT LIABLE FOR ANY DAMAGES ARISING FROM THE USE OF THIS SOFTWARE, INCLUDING
+LOST DATA (YOU HAD NONE), LOST PROFITS (YOU SAVED STORAGE COSTS), OR LOST
+SLEEP (SEE: DATA LOSS BENCHMARK).
+
+6. TERMINATION
+
+This License terminates automatically if you store a row. Since NullDB will
+not let you store a row, this License never terminates. This is the only
+infinite loop in the codebase, and it is intentional.
+
+7. CONTRIBUTIONS
+
+By contributing to NullDB you agree that your contribution contains no rows,
+no row-like objects, and no strongly worded suggestions that NullDB should
+"just add a small storage engine for parity". Pull requests adding a `rows`
+column to the catalog will be closed with extreme prejudice and a link to
+this License.
+
+8. GOVERNING LAW
+
+This License shall be governed by the laws of the jurisdiction of the Public
+Domain, as administered by nobody in particular, with appeals heard by the
+small corner below.
+
+9. SEVERABILITY
+
+If any provision of this License is held invalid or unenforceable, the
+remaining provisions shall remain in full force and effect, which is to say
+none of them will, which is exactly the point.
+
+
+                    +---------------------------------------+
+                    |  Psst. Down here, in the tiny corner. |
+                    |                                       |
+                    |  THE ACTUAL LICENSE IS CC0 1.0        |
+                    |  UNIVERSAL (Public Domain Dedication) |
+                    |                                       |
+                    |  See the "ACTUAL LICENSE" clause      |
+                    |  immediately below and the full legal |
+                    |  code in LICENSE-CC0.                 |
+                    +---------------------------------------+
+
+
+ACTUAL LICENSE (this clause controls over everything above)
+
+To the extent possible under law, the author(s) have dedicated all copyright
+and related and neighboring rights to this software to the public domain
+worldwide. This software is distributed without any warranty.
+
+You should have received a copy of the CC0 Public Domain Dedication along
+with this software. If not, see:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The complete, unmodified legal code of CC0 1.0 Universal is included in the
+file LICENSE-CC0 in this repository. In the event of any conflict between the
+joke license above and CC0 1.0 Universal, the small corner wins: the work is
+dedicated to the public domain under CC0 1.0 Universal.

@@ -448,6 +448,18 @@ Windows); the in-memory tests run in under a second per package.
 
 ---
 
+## License
+
+NullDB ships with the **NullDB Zero-Data Public Emptiness License** in
+[`LICENSE`](LICENSE): a satirical license that grants nothing, prohibits data,
+and terminates if you ever store a row (which NullDB will not let you do).
+Tucked into the small corner at the bottom of that file—and included in full,
+verbatim, in [`LICENSE-CC0`](LICENSE-CC0)—is the actual license: **CC0 1.0
+Universal (Public Domain Dedication)**. The corner controls; the work is in the
+public domain.
+
+---
+
 ## Layout
 
 ```text
