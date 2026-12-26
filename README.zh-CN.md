@@ -176,6 +176,15 @@ M:\NullDB/                         源码仓库（忽略 runtime/）
 go run ./cmd/nulldb --home ./runtime/demo-home -f examples/demo.sql
 ```
 
+这些运行时仓库也以独立分支的形式推送到了同一个 GitHub 远端，因此每一层都保留自己独立的历史，任何仓库都不会跟踪嵌套在它里面的下一层：
+
+| 远端分支 | 对应仓库 | 内容 |
+| --- | --- | --- |
+| `runtime` | `runtime/` | 忽略嵌套 DENA home 的 `.gitignore` 策略 |
+| `runtime-demo-home` | `runtime/demo-home/` | DENA 外部仓库的 `.gitignore` 策略 |
+| `runtime-state` | `runtime/demo-home/state/` | `catalog.json` 历史（24 次提交） |
+| `runtime-audit` | `runtime/demo-home/audit/` | `ledger.jsonl` 历史（24 次提交） |
+
 ### 事件与提交
 
 | 事件 | State 提交 | 目录元数据 |

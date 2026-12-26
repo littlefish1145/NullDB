@@ -259,6 +259,17 @@ Git repository with `demo-home/` in its `.gitignore`, then run:
 go run ./cmd/nulldb --home ./runtime/demo-home -f examples/demo.sql
 ```
 
+The runtime repositories are published to the same GitHub remote as separate
+branches, so each layer keeps its own independent history and no repository
+tracks the one nested inside it:
+
+| Remote branch | Repository | Contents |
+| --- | --- | --- |
+| `runtime` | `runtime/` | `.gitignore` policy for the nested DENA home |
+| `runtime-demo-home` | `runtime/demo-home/` | DENA outer repository `.gitignore` policy |
+| `runtime-state` | `runtime/demo-home/state/` | `catalog.json` history (24 commits) |
+| `runtime-audit` | `runtime/demo-home/audit/` | `ledger.jsonl` history (24 commits) |
+
 ### Events and commits
 
 | Event | State commit | Catalog metadata |
