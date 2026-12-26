@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "tables": [
     {
       "name": "departments",
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "name": "staff",
+      "name": "employees",
       "columns": [
         {
           "name": "id",
@@ -107,7 +107,7 @@
   "indexes": [
     {
       "name": "idx_employees_dept",
-      "table": "staff",
+      "table": "employees",
       "columns": [
         "dept_id"
       ],
@@ -118,7 +118,7 @@
     },
     {
       "name": "employees_name_idx",
-      "table": "staff",
+      "table": "employees",
       "columns": [
         "name"
       ],
@@ -129,7 +129,7 @@
     },
     {
       "name": "idx_employees_email",
-      "table": "staff",
+      "table": "employees",
       "columns": [
         "email"
       ],
