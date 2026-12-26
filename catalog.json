@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "tables": [
     {
       "name": "departments",
@@ -40,6 +40,60 @@
       "uniques": [
         [
           "name"
+        ]
+      ]
+    },
+    {
+      "name": "employees",
+      "columns": [
+        {
+          "name": "id",
+          "type": {
+            "name": "integer"
+          },
+          "not_null": true,
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": {
+            "name": "text"
+          },
+          "not_null": true
+        },
+        {
+          "name": "email",
+          "type": {
+            "name": "text"
+          },
+          "unique": true
+        },
+        {
+          "name": "dept_id",
+          "type": {
+            "name": "integer"
+          }
+        },
+        {
+          "name": "salary",
+          "type": {
+            "name": "numeric"
+          }
+        },
+        {
+          "name": "active",
+          "type": {
+            "name": "boolean"
+          },
+          "default": "true"
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "uniques": [
+        [
+          "email"
         ]
       ]
     }
