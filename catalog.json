@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "tables": [
     {
       "name": "departments",
@@ -92,6 +92,7 @@
           "type": {
             "name": "text"
           },
+          "not_null": true,
           "default": "'none'"
         }
       ],
