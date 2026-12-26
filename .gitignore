@@ -1,0 +1,11 @@
+# NullDB is versioned as source here. Runtime DENA homes are separate nested
+# Git repositories and are never tracked by this repository, no matter how
+# many layers deep they go.
+runtime/
+.nulldb/
+
+# Go build and test artifacts.
+*.exe
+*.test
+*.out
+coverage.*
