@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "tables": [
     {
       "name": "departments",
@@ -104,6 +104,17 @@
       "table": "employees",
       "columns": [
         "dept_id"
+      ],
+      "desc": [
+        false
+      ],
+      "method": "btree"
+    },
+    {
+      "name": "employees_name_idx",
+      "table": "employees",
+      "columns": [
+        "name"
       ],
       "desc": [
         false
