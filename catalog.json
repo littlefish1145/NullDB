@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 20,
   "tables": [
     {
       "name": "departments",
@@ -95,6 +95,40 @@
         [
           "email"
         ]
+      ]
+    },
+    {
+      "name": "audit_log",
+      "columns": [
+        {
+          "name": "id",
+          "type": {
+            "name": "integer"
+          },
+          "not_null": true,
+          "primary_key": true
+        },
+        {
+          "name": "message",
+          "type": {
+            "name": "text"
+          },
+          "not_null": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "kept",
+      "columns": [
+        {
+          "name": "id",
+          "type": {
+            "name": "integer"
+          }
+        }
       ]
     }
   ],
